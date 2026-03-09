@@ -34,6 +34,18 @@ Verify product detail
      Sleep    4s
     Close Browser
 
+Verify product image
+    Login with standard user
+    Verify Product Img
+      Sleep    4s
+    Close Browser
+
+Back to products button
+    Login with standard user
+    Back To Products Button
+      Sleep    4s
+    Close Browser
+    
 *** Keywords ***
 Verify Product Name
      Wait Until Element Is Visible    ${FIRST_PRODUCT_NAME}    5s
@@ -62,6 +74,15 @@ Verify Product Detail
      Click Element    ${FIRST_PRODUCT_NAME}
      Page Should Contain Element    ${DETAILS}
 
+Verify Product Img
+    Click Element    ${FIRST_PRODUCT_NAME}
+    Page Should Contain Element    ${IMG}
+
+Back To Products Button
+    Click Element    ${FIRST_PRODUCT_NAME}
+    Sleep    3s
+    Click Element    ${BACK_TO_PRODUCTS} 
+
 *** Variables ***
 ${FIRST_PRODUCT_NAME}    //*[@id="item_4_title_link"]/div
 ${DETAIL_PRODUCT_NAME}  //*[@id="inventory_item_container"]/div/div/div[2]/div[1]
@@ -70,3 +91,7 @@ ${FIRST_PRODUCT_PRICE}    //*[@id="inventory_container"]/div/div[1]/div[2]/div[2
 ${DETAIL_PRODUCT_PRICE}   //*[@id="inventory_item_container"]/div/div/div[2]/div[3]
 
 ${DETAILS}    //*[@id="inventory_item_container"]/div/div/div[2]/div[2]
+
+${IMG}    //*[@id="inventory_item_container"]/div/div/div[1]/img
+
+${BACK_TO_PRODUCTS}    //*[@id="back-to-products"]
